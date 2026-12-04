@@ -2,10 +2,10 @@
 
 # я считаю что это очень хорошее и элегантное решение с использованием механизма генераторов
 def dive_in(l):
-    if isinstance(l, list):
+    try:
         for t in l:
             yield from dive_in(t)
-    else:
+    except TypeError:
         yield l
 
 def unique_elements(l):
