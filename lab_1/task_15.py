@@ -40,7 +40,6 @@ def analyze_sales(sales_list):
     print("Выручка по всем товарам:")
     for k, v in revenue.items():
         print(k[0]+" ("+str(k[1])+"): "+str(v))
-    
 
 def main():
     analyze_sales(sales)
