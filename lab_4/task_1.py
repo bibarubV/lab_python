@@ -2,6 +2,14 @@
 
 import unittest
 
+vowels = frozenset(
+    "aoeiu" # latin
+    "аеёиоуэыюя" # cyrillic
+)
+
+def count_vowels(s: str) -> int:
+    return sum(c.lower() in vowels for c in s)
+
 class CountVowelsBasicTestCase(unittest.TestCase):
     def test_empty_string(self):
         self.assertEqual(count_vowels(""), 0)
@@ -27,12 +35,6 @@ class CountVowelsBasicTestCase(unittest.TestCase):
         self.assertTrue(isinstance(test_string, str))
         self.assertTrue(isinstance(test_string_vowel_count, int))
         self.assertEqual(count_vowels(test_string), test_string_vowel_count)
-    
-def count_vowels(s: str) -> int:
-    vowels_latin = "aoeiu"
-    vowels_cyrillic = "аеёиоуэыюя"
-    count = sum(c.lower() in vowels_cyrillic+vowels_latin for c in s)
-    return count
 
 if __name__ == "__main__":
     unittest.main()
