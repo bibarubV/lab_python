@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-from exceptions import DisciplineNotFoundError
+from .exceptions import DisciplineNotFoundError
 
 class Department:
     __id = 0

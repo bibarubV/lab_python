@@ -1,10 +1,6 @@
 #!/usr/bin/env python3
 
-from faculty import Faculty
-from department import Department
-from student import Student
-from discipline import Discipline
-from exceptions import FacultyError
+from university import *
 
 def init_raf():
     raf = Faculty("РФиКТ")

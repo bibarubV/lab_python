@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 
-import functools
+from functools import wraps
 
-from exceptions import *
+from .exceptions import *
 
 class Faculty:
     __id = 0
@@ -18,7 +18,7 @@ class Faculty:
     def check_student(func):
         arg_i = func.__code__.co_varnames[:func.__code__.co_argcount].index("student_id")
 
-        @functools.wraps(func)
+        @wraps(func)
         def wrapper(self, *args, **kwargs):
             student_id = args[arg_i-1]
             if student_id not in self.students:
@@ -30,7 +30,7 @@ class Faculty:
     def check_department(func):
         arg_i = func.__code__.co_varnames[:func.__code__.co_argcount].index("department_id")
 
-        @functools.wraps(func)
+        @wraps(func)
         def wrapper(self, *args, **kwargs):
             department_id = args[arg_i-1]
             if department_id not in self.departments:
