@@ -32,8 +32,8 @@ class CountVowelsBasicTestCase(unittest.TestCase):
             "\t\"In the sweat of thy face shalt thou eat bread, till thou return unto the ground;\n"
             "\tfor out of it wast thou taken: for dust thou art, and unto dust shalt thou return.\"\n\n")
         test_string_vowel_count = 8+78+48
-        self.assertTrue(isinstance(test_string, str))
-        self.assertTrue(isinstance(test_string_vowel_count, int))
+        self.assertIsInstance(test_string, str)
+        self.assertIsInstance(test_string_vowel_count, int)
         self.assertEqual(count_vowels(test_string), test_string_vowel_count)
 
 if __name__ == "__main__":
