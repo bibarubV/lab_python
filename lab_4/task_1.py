@@ -31,7 +31,7 @@ class CountVowelsBasicTestCase(unittest.TestCase):
 def count_vowels(s: str) -> int:
     vowels_latin = "aoeiu"
     vowels_cyrillic = "аеёиоуэыюя"
-    count = sum(c in vowels_cyrillic+vowels_latin for c in s.lower())
+    count = sum(c.lower() in vowels_cyrillic+vowels_latin for c in s)
     return count
 
 if __name__ == "__main__":
