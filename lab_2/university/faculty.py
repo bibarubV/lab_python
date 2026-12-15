@@ -8,8 +8,8 @@ class Faculty:
     __id = 0
 
     def __init__(self, name, departments=None, students=None):
-        self.id = Faculty.__id
-        Faculty.__id += 1
+        self.id = type(self).__id
+        type(self).__id += 1
 
         self.name = name
         self.departments = departments or {}

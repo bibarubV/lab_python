@@ -4,8 +4,8 @@ class Student:
     __id = 0
 
     def __init__(self, last_name, first_name, patronymic=None, specialty=None, term=1, grades=None):
-        self.id = Student.__id
-        Student.__id += 1
+        self.id = type(self).__id
+        type(self).__id += 1
 
         self.last_name = last_name
         self.first_name = first_name

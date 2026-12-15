@@ -4,8 +4,8 @@ class Discipline:
     __id = 0
 
     def __init__(self, name, term):
-        self.id = Discipline.__id
-        Discipline.__id += 1
+        self.id = type(self).__id
+        type(self).__id += 1
 
         self.name = name
         self.term = term

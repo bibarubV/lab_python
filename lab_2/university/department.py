@@ -6,8 +6,8 @@ class Department:
     __id = 0
 
     def __init__(self, name):
-        self.id = Department.__id
-        Department.__id += 1
+        self.id = type(self).__id
+        type(self).__id += 1
 
         self.name = name
         self.courses = {}
