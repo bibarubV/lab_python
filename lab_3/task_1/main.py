@@ -64,6 +64,11 @@ def main():
                 for screening_li in event_section.ul.children:
                     assert screening_li.name == "li"
                     screening_metadata = [t.text for t in screening_li.a.div.div("span", recursive=False)]
+                    screening_time = screening_metadata[0]
+                    if len(screening_metadata) > 1:
+                        screening_price = screening_metadata[-1]
+                    if len(screening_metadata) > 2:
+                        screening_extras = screening_metadata[1]
                     print(screening_metadata)
         pass
 
