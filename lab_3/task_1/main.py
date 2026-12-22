@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 
 import requests
+from datetime import date, timedelta
 from bs4 import BeautifulSoup
 
-afisha_url = "https://kino-best.by/minsk?date=2026-12-24"
+afisha_url = f"https://kino-best.by/minsk?date={(date.today()+timedelta(days=1)).isoformat()}"
 
 def main():
     # <div class="flex flex-col gap-5"> - все сеансы
