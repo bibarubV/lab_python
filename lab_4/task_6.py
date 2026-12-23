@@ -31,6 +31,8 @@ def decompress_string(s: str) -> str:
 
 class CompressStringBasicTestCase(unittest.TestCase):
     def test_repetitions(self):
+        self.assertEqual(compress_string("aabcccccaaa"), "a2b1c5a3")
+        self.assertEqual(compress_string("я" * 12), "я12")
         self.assertEqual(compress_string("aaaacccckkkkkeeeeeeeБББББ"), "a4c4k5e7Б5")
 
     def test_rle_unsuccessful_long(self):
@@ -39,6 +41,7 @@ class CompressStringBasicTestCase(unittest.TestCase):
 
     def test_rle_unsuccessful_short(self):
         self.assertEqual(compress_string("a"), "a")
+        self.assertEqual(compress_string("aabb"), "aabb")
 
     def test_empty_string(self):
         self.assertEqual(compress_string(""), "")
